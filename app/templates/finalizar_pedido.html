@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Finalizar Pedido - Delivery{% endblock %}
+{% block conteudo %}
+<h2>Finalizar Pedido</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Selecione o Cliente</label>
+        <select name="cliente_id" class="form-select" required>
+            <option value="">Escolha um cliente</option>
+            {% for cliente in clientes %}
+                <option value="{{ cliente.id }}">{{ cliente.nome }} - {{ cliente.telefone or 'sem telefone' }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <p class="text-muted small">Não encontrou o cliente? <a href="{{ url_for('rotas.novo_cliente') }}">Cadastre um novo</a>.</p>
+    <button type="submit" class="btn btn-success">Confirmar Pedido</button>
+    <a href="{{ url_for('rotas.carrinho') }}" class="btn btn-outline-secondary">Voltar ao Carrinho</a>
+</form>
+{% endblock %}

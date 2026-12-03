@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}Categorias - Delivery{% endblock %}
+{% block conteudo %}
+<h2>Categorias</h2>
+
+<form method="post" action="{{ url_for('rotas.nova_categoria') }}" class="row g-2 mb-4">
+    <div class="col-md-6">
+        <input type="text" name="nome" class="form-control" placeholder="Nome da nova categoria" required>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Adicionar</button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Qtd. Produtos</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for categoria in categorias %}
+        <tr>
+            <td>{{ categoria.nome }}</td>
+            <td>{{ categoria.produtos|length }}</td>
+            <td>
+                <a href="{{ url_for('rotas.excluir_categoria', categoria_id=categoria.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Excluir esta categoria?')">Excluir</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="text-muted">Nenhuma categoria cadastrada.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

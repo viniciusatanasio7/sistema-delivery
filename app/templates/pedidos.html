@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block titulo %}Pedidos - Delivery{% endblock %}
+{% block conteudo %}
+<h2>Pedidos</h2>
+
+<form method="get" class="mb-3">
+    <div class="row g-2 align-items-center">
+        <div class="col-auto">
+            <select name="status" class="form-select">
+                <option value="">Todos os status</option>
+                <option value="pendente" {% if status_filtro == 'pendente' %}selected{% endif %}>Pendente</option>
+                <option value="preparando" {% if status_filtro == 'preparando' %}selected{% endif %}>Preparando</option>
+                <option value="em_entrega" {% if status_filtro == 'em_entrega' %}selected{% endif %}>Em entrega</option>
+                <option value="entregue" {% if status_filtro == 'entregue' %}selected{% endif %}>Entregue</option>
+                <option value="cancelado" {% if status_filtro == 'cancelado' %}selected{% endif %}>Cancelado</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+        </div>
+        <div class="col-auto">
+            <a href="{{ url_for('rotas.pedidos') }}" class="btn btn-outline-secondary">Limpar</a>
+        </div>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Cliente</th>
+            <th>Data</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for pedido in pedidos %}
+        <tr>
+            <td>{{ pedido.id }}</td>
+            <td>{{ pedido.cliente.nome }}</td>
+            <td>{{ pedido.data.strftime('%d/%m/%Y %H:%M') }}</td>
+            <td>
+                <span class="badge 
+                    {% if pedido.status == 'pendente' %}bg-secondary
+                    {% elif pedido.status == 'preparando' %}bg-warning text-dark
+                    {% elif pedido.status == 'em_entrega' %}bg-info text-dark
+                    {% elif pedido.status == 'entregue' %}bg-success
+                    {% else %}bg-danger{% endif %}">
+                    {{ pedido.status|replace('_', ' ')|title }}
+                </span>
+            </td>
+            <td>R$ {{ "%.2f"|format(pedido.total) }}</td>
+            <td>
+                <a href="{{ url_for('rotas.detalhe_pedido', pedido_id=pedido.id) }}" class="btn btn-sm btn-outline-primary">Detalhes</a>
+                <a href="{{ url_for('rotas.excluir_pedido', pedido_id=pedido.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Excluir este pedido permanentemente?')">Excluir</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-muted">Nenhum pedido encontrado.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

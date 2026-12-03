@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block titulo %}Catálogo - Delivery{% endblock %}
+{% block conteudo %}
+<h2>Catálogo de Produtos</h2>
+
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <input type="text" name="busca" class="form-control" placeholder="Buscar por nome..." value="{{ busca or '' }}">
+    </div>
+    <div class="col-md-4">
+        <select name="categoria" class="form-select">
+            <option value="">Todas as categorias</option>
+            {% for cat in categorias %}
+                <option value="{{ cat.id }}" {% if categoria_selecionada == cat.id %}selected{% endif %}>{{ cat.nome }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+    </div>
+    <div class="col-md-2">
+        <a href="{{ url_for('rotas.catalogo') }}" class="btn btn-outline-secondary">Limpar</a>
+    </div>
+</form>
+
+<div class="row">
+    {% for produto in produtos %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ produto.nome }}</h5>
+                <p class="card-text text-muted small">{{ produto.descricao or 'Sem descrição' }}</p>
+                <p class="fw-bold text-primary">R$ {{ "%.2f"|format(produto.preco) }}</p>
+                <p class="small">Estoque: {{ produto.estoque }} | Categoria: {{ produto.categoria.nome }}</p>
+                <form action="{{ url_for('rotas.adicionar_ao_carrinho', produto_id=produto.id) }}" method="post" class="d-flex gap-2">
+                    <input type="number" name="quantidade" value="1" min="1" max="{{ produto.estoque }}" class="form-control form-control-sm" style="width: 70px;">
+                    <button type="submit" class="btn btn-success btn-sm" {% if produto.estoque == 0 %}disabled{% endif %}>Adicionar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <p class="text-muted">Nenhum produto encontrado.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

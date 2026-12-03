@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block titulo %}Pedido #{{ pedido.id }} - Delivery{% endblock %}
+{% block conteudo %}
+<h2>Pedido #{{ pedido.id }}</h2>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <p><strong>Cliente:</strong> {{ pedido.cliente.nome }}</p>
+        <p><strong>Telefone:</strong> {{ pedido.cliente.telefone or '-' }}</p>
+        <p><strong>Endereço:</strong> {{ pedido.cliente.endereco or '-' }}</p>
+    </div>
+    <div class="col-md-6">
+        <p><strong>Data:</strong> {{ pedido.data.strftime('%d/%m/%Y %H:%M') }}</p>
+        <p><strong>Status:</strong> {{ pedido.status|replace('_', ' ')|title }}</p>
+        <p><strong>Total:</strong> R$ {{ "%.2f"|format(pedido.total) }}</p>
+    </div>
+</div>
+
+<h4>Itens</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Produto</th>
+            <th>Qtd</th>
+            <th>Preço Unit.</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in pedido.itens %}
+        <tr>
+            <td>{{ item.produto.nome }}</td>
+            <td>{{ item.quantidade }}</td>
+            <td>R$ {{ "%.2f"|format(item.preco_unitario) }}</td>
+            <td>R$ {{ "%.2f"|format(item.preco_unitario * item.quantidade) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4 class="mt-4">Atualizar Status</h4>
+<form method="post" action="{{ url_for('rotas.atualizar_status', pedido_id=pedido.id) }}" class="d-flex gap-2">
+    <select name="status" class="form-select" style="max-width: 200px;">
+        <option value="pendente" {% if pedido.status == 'pendente' %}selected{% endif %}>Pendente</option>
+        <option value="preparando" {% if pedido.status == 'preparando' %}selected{% endif %}>Preparando</option>
+        <option value="em_entrega" {% if pedido.status == 'em_entrega' %}selected{% endif %}>Em entrega</option>
+        <option value="entregue" {% if pedido.status == 'entregue' %}selected{% endif %}>Entregue</option>
+        <option value="cancelado" {% if pedido.status == 'cancelado' %}selected{% endif %}>Cancelado</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Atualizar</button>
+</form>
+
+<a href="{{ url_for('rotas.excluir_pedido', pedido_id=pedido.id) }}" class="btn btn-danger mt-3" onclick="return confirm('Excluir este pedido permanentemente?')">Excluir Pedido</a>
+<a href="{{ url_for('rotas.pedidos') }}" class="btn btn-outline-secondary mt-3">Voltar para Pedidos</a>
+{% endblock %}

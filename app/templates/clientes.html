@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titulo %}Clientes - Delivery{% endblock %}
+{% block conteudo %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Clientes</h2>
+    <a href="{{ url_for('rotas.novo_cliente') }}" class="btn btn-primary">Novo Cliente</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Telefone</th>
+            <th>Endereço</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cliente in clientes %}
+        <tr>
+            <td>{{ cliente.nome }}</td>
+            <td>{{ cliente.telefone or '-' }}</td>
+            <td>{{ cliente.endereco or '-' }}</td>
+            <td>
+                <a href="{{ url_for('rotas.editar_cliente', cliente_id=cliente.id) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+                <a href="{{ url_for('rotas.excluir_cliente', cliente_id=cliente.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Excluir este cliente?')">Excluir</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-muted">Nenhum cliente cadastrado.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
