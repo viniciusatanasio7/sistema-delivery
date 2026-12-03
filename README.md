@@ -1,73 +1,83 @@
-# Sistema de Pedidos de Delivery
+Sistema de Pedidos de Delivery
 
-Sistema web para gerenciamento de pedidos de delivery, desenvolvido com Flask e SQLite para portfólio de desenvolvedor Python júnior.
+Sistema web simples para gerenciamento de pedidos de delivery, desenvolvido com Flask e SQLite. Projeto criado para compor portfólio de desenvolvedor Python júnior.
 
-## Funcionalidades
+---------- Funcionalidades ----------
 
-- Cadastro e organização de produtos por categorias
-- Visualização do catálogo de produtos
-- Carrinho de compras (usando sessão)
-- Cadastro de clientes
-- Finalização de pedidos
-- Acompanhamento do status das entregas
-- Consulta do histórico de pedidos
+Cadastro, edição e exclusão de categorias e produtos.
 
-## Tecnologias
+Visualização do catálogo com busca e filtro por categoria.
 
-- Python
-- Flask
-- Flask-SQLAlchemy
-- SQLite
-- HTML, CSS, JavaScript
-- Bootstrap 5 (CDN)
+Carrinho de compras.
 
-## Como montar e executar
+Cadastro e edição de clientes.
 
-1. Clone ou extraia o projeto e entre na pasta:
+Finalização de pedidos.
 
-```bash
-cd sistema_delivery
-```
+Acompanhamento e atualização do status das entregas.
 
-2. Crie e ative o ambiente virtual:
+Histórico de pedidos.
 
-```bash
-python -m venv venv
-# Windows
-venv\Scripts\activate
-# Linux/Mac
-source venv/bin/activate
-```
+Controle de estoque (reduz ao finalizar pedido e devolve ao cancelar ou excluir).
 
-3. Instale as dependências:
+---------- Tecnologias ----------
 
-```bash
+Python 3
+
+Flask
+
+Flask-SQLAlchemy
+
+SQLite
+
+Bootstrap 5
+
+HTML, CSS e JavaScript
+
+---------- Como rodar ----------
+
+Clone o repositório:
+
+git clone https://github.com/viniciusatanasio7/sistema-delivery.git
+
+Entre na pasta do projeto:
+
+cd sistema-delivery
+
+Crie e ative o ambiente virtual:
+
+Usando Windows: Crie o ambiente virtual com o comando "py -m venv venv", depois ative com o comando "venv\Scripts\activate"
+
+Usando Linux/macOS: Crie o ambiente virtual com o comando "python3 -m venv venv", depois ative com o comando "source venv/bin/activate"
+
+Instale as dependências:
+
 pip install -r requirements.txt
-```
 
-4. Execute a aplicação:
+Execute o projeto:
 
-```bash
 python run.py
-```
 
-5. Acesse no navegador: http://127.0.0.1:5000
+Acesse pelo navegador:
 
-O banco de dados SQLite (`delivery.db`) será criado automaticamente na primeira execução, com alguns dados de exemplo para testes.
+http://localhost:5000
 
-## Como testar
+O banco de dados é criado automaticamente na primeira execução.
 
-- Acesse o catálogo e adicione produtos ao carrinho.
-- Cadastre um cliente ou use o existente.
-- Finalize um pedido.
-- Acompanhe e atualize o status dos pedidos.
-- Consulte o histórico.
-- Cadastre novas categorias e produtos.
+---------- Como testar ----------
 
-## Estrutura do projeto
+Cadastre algumas categorias.
 
-Veja a explicação no chat ou explore os arquivos.
+Cadastre produtos e defina o estoque.
 
-## Licença
+Cadastre clientes.
 
-Projeto educacional para portfólio.
+Adicione produtos ao carrinho e finalize um pedido.
+
+Atualize o status do pedido (pendente → preparando → em entrega → entregue).
+
+Cancele um pedido e verifique se o estoque voltou.
+
+Exclua um pedido e depois exclua o cliente.
+
+Teste as buscas e filtros do catálogo e da lista de pedidos.
