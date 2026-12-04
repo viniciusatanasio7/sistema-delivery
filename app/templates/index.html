@@ -1,14 +1,12 @@
 {% extends "base.html" %}
 {% block titulo %}Início - Sistema de Delivery{% endblock %}
 {% block conteudo %}
-<div class="row">
+<div class="row" style="margin-top: 8vh;">
     <div class="col-md-8 offset-md-2 text-center">
         <h1 class="mb-4">Sistema de Pedidos de Delivery</h1>
         <p class="lead">Gerencie produtos, clientes, carrinho e pedidos de forma simples.</p>
-        <div class="d-grid gap-3 col-md-6 mx-auto mt-5">
-            <a href="{{ url_for('rotas.catalogo') }}" class="btn btn-primary btn-lg">Ver Catálogo</a>
-            <a href="{{ url_for('rotas.pedidos') }}" class="btn btn-outline-primary btn-lg">Acompanhar Pedidos</a>
-            <a href="{{ url_for('rotas.clientes') }}" class="btn btn-outline-secondary btn-lg">Gerenciar Clientes</a>
+        <div class="mt-5">
+            <a href="{{ url_for('rotas.catalogo') }}" class="btn btn-primary btn-lg px-5">Ver Catálogo</a>
         </div>
     </div>
 </div>

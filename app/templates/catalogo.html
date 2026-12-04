@@ -3,23 +3,17 @@
 {% block conteudo %}
 <h2>Catálogo de Produtos</h2>
 
-<form method="get" class="row g-3 mb-4">
+<form method="get" class="row g-2 mb-4 align-items-center">
     <div class="col-md-4">
-        <input type="text" name="busca" class="form-control" placeholder="Buscar por nome..." value="{{ busca or '' }}">
+        <input type="text" name="busca" class="form-control" placeholder="Buscar por nome..." value="{{ busca or '' }}" onchange="this.form.submit()">
     </div>
-    <div class="col-md-4">
-        <select name="categoria" class="form-select">
+    <div class="col-md-3">
+        <select name="categoria" class="form-select" onchange="this.form.submit()">
             <option value="">Todas as categorias</option>
             {% for cat in categorias %}
                 <option value="{{ cat.id }}" {% if categoria_selecionada == cat.id %}selected{% endif %}>{{ cat.nome }}</option>
             {% endfor %}
         </select>
-    </div>
-    <div class="col-md-2">
-        <button type="submit" class="btn btn-primary">Filtrar</button>
-    </div>
-    <div class="col-md-2">
-        <a href="{{ url_for('rotas.catalogo') }}" class="btn btn-outline-secondary">Limpar</a>
     </div>
 </form>
 
