@@ -34,7 +34,7 @@
         <tr>
             <td>{{ pedido.id }}</td>
             <td>{{ pedido.cliente.nome }}</td>
-            <td>{{ pedido.data.strftime('%d/%m/%Y %H:%M') }}</td>
+            <td>{{ pedido.data.strftime('%d/%m/%Y') }}</td>
             <td>
                 <span class="badge 
                     {% if pedido.status == 'pendente' %}bg-secondary

@@ -10,7 +10,7 @@
         <p><strong>Endereço:</strong> {{ pedido.cliente.endereco or '-' }}</p>
     </div>
     <div class="col-md-6">
-        <p><strong>Data:</strong> {{ pedido.data.strftime('%d/%m/%Y %H:%M') }}</p>
+        <p><strong>Data:</strong> {{ pedido.data.strftime('%d/%m/%Y') }}</p>
         <p><strong>Status:</strong> {{ pedido.status|replace('_', ' ')|title }}</p>
         <p><strong>Total:</strong> R$ {{ "%.2f"|format(pedido.total) }}</p>
     </div>
