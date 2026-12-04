@@ -6,6 +6,20 @@
     <a href="{{ url_for('rotas.novo_produto') }}" class="btn btn-primary">Novo Produto</a>
 </div>
 
+<form method="get" class="row g-2 mb-3 align-items-center">
+    <div class="col-md-4">
+        <input type="text" name="busca" class="form-control" placeholder="Buscar por nome..." value="{{ busca or '' }}" onchange="this.form.submit()">
+    </div>
+    <div class="col-md-3">
+        <select name="categoria" class="form-select" onchange="this.form.submit()">
+            <option value="">Todas as categorias</option>
+            {% for cat in categorias %}
+                <option value="{{ cat.id }}" {% if categoria_selecionada == cat.id %}selected{% endif %}>{{ cat.nome }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</form>
+
 <table class="table table-striped">
     <thead>
         <tr>

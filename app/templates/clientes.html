@@ -6,6 +6,12 @@
     <a href="{{ url_for('rotas.novo_cliente') }}" class="btn btn-primary">Novo Cliente</a>
 </div>
 
+<form method="get" class="row g-2 mb-3 align-items-center">
+    <div class="col-md-4">
+        <input type="text" name="busca" class="form-control" placeholder="Buscar por nome..." value="{{ busca or '' }}" onchange="this.form.submit()">
+    </div>
+</form>
+
 <table class="table table-striped">
     <thead>
         <tr>

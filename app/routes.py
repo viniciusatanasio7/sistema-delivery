@@ -147,8 +147,12 @@ def finalizar_pedido():
 
 @rotas.route('/clientes')
 def clientes():
-    lista = Cliente.query.order_by(Cliente.nome).all()
-    return render_template('clientes.html', clientes=lista)
+    busca = request.args.get('busca', '')
+    query = Cliente.query
+    if busca:
+        query = query.filter(Cliente.nome.ilike(f'%{busca}%'))
+    lista = query.order_by(Cliente.nome).all()
+    return render_template('clientes.html', clientes=lista, busca=busca)
 
 @rotas.route('/cliente/novo', methods=['GET', 'POST'])
 def novo_cliente():
@@ -201,11 +205,18 @@ def excluir_cliente(cliente_id):
 @rotas.route('/pedidos')
 def pedidos():
     status_filtro = request.args.get('status', '')
-    query = Pedido.query.order_by(Pedido.data.desc())
+    busca = request.args.get('busca', '')
+    query = Pedido.query
     if status_filtro:
         query = query.filter_by(status=status_filtro)
-    lista = query.all()
-    return render_template('pedidos.html', pedidos=lista, status_filtro=status_filtro)
+    if busca:
+        try:
+            pedido_id = int(busca)
+            query = query.filter_by(id=pedido_id)
+        except ValueError:
+            pass
+    lista = query.order_by(Pedido.data.desc()).all()
+    return render_template('pedidos.html', pedidos=lista, status_filtro=status_filtro, busca=busca)
 
 @rotas.route('/pedido/<int:pedido_id>')
 def detalhe_pedido(pedido_id):
@@ -247,8 +258,17 @@ def excluir_pedido(pedido_id):
 
 @rotas.route('/produtos')
 def produtos():
-    lista = Produto.query.order_by(Produto.nome).all()
-    return render_template('produtos.html', produtos=lista)
+    categoria_id = request.args.get('categoria', type=int)
+    busca = request.args.get('busca', '')
+    query = Produto.query
+    if categoria_id:
+        query = query.filter_by(categoria_id=categoria_id)
+    if busca:
+        query = query.filter(Produto.nome.ilike(f'%{busca}%'))
+    lista = query.order_by(Produto.nome).all()
+    categorias = Categoria.query.order_by(Categoria.nome).all()
+    return render_template('produtos.html', produtos=lista, categorias=categorias,
+                           categoria_selecionada=categoria_id, busca=busca)
 
 @rotas.route('/produto/novo', methods=['GET', 'POST'])
 def novo_produto():
