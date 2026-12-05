@@ -45,7 +45,7 @@
 
 <div class="d-flex gap-2">
     <a href="{{ url_for('rotas.finalizar_pedido') }}" class="btn btn-success">Finalizar Pedido</a>
-    <a href="{{ url_for('rotas.limpar_carrinho') }}" class="btn btn-outline-danger">Limpar Carrinho</a>
+    <a href="{{ url_for('rotas.limpar_carrinho') }}" class="btn btn-outline-danger" onclick="return confirm('Limpar carrinho?')">Limpar Carrinho</a>
     <a href="{{ url_for('rotas.catalogo') }}" class="btn btn-outline-secondary">Continuar Comprando</a>
 </div>
 {% else %}
