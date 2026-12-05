@@ -32,7 +32,7 @@
                         <p class="fw-bold text-primary mb-2">R$ {{ "%.2f"|format(produto.preco) }}</p>
                         <form action="{{ url_for('rotas.adicionar_ao_carrinho', produto_id=produto.id) }}" method="post" class="d-flex gap-2 justify-content-end">
                             <input type="number" name="quantidade" value="1" min="1" max="{{ produto.estoque }}" class="form-control form-control-sm" style="width: 70px;">
-                            <button type="submit" class="btn btn-success btn-sm" {% if produto.estoque == 0 %}disabled{% endif %}>Adicionar</button>
+                            <button type="submit" class="btn btn-success btn-sm" {% if produto.estoque == 0 %}disabled{% endif %}>Adicionar ao carrinho</button>
                         </form>
                     </div>
                 </div>
