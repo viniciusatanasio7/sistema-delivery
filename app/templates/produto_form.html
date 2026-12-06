@@ -5,7 +5,7 @@
 
 <form method="post">
     <div class="mb-3">
-        <label class="form-label">Nome *</label>
+        <label class="form-label">Nome</label>
         <input type="text" name="nome" class="form-control" value="{{ produto.nome if produto else '' }}" required>
     </div>
     <div class="mb-3">
@@ -14,7 +14,7 @@
     </div>
     <div class="row">
         <div class="col-md-4 mb-3">
-            <label class="form-label">Preço (R$) *</label>
+            <label class="form-label">Preço (R$)</label>
             <input type="number" name="preco" step="0.01" min="0" class="form-control" value="{{ produto.preco if produto else '' }}" required>
         </div>
         <div class="col-md-4 mb-3">
@@ -22,7 +22,7 @@
             <input type="number" name="estoque" min="0" class="form-control" value="{{ produto.estoque if produto else 0 }}">
         </div>
         <div class="col-md-4 mb-3">
-            <label class="form-label">Categoria *</label>
+            <label class="form-label">Categoria</label>
             <select name="categoria_id" class="form-select" required>
                 <option value="">Selecione</option>
                 {% for cat in categorias %}
