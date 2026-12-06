@@ -1,12 +1,9 @@
 {% extends "base.html" %}
 {% block titulo %}Produtos - Delivery{% endblock %}
 {% block conteudo %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>Produtos</h2>
-    <a href="{{ url_for('rotas.novo_produto') }}" class="btn btn-primary">Novo Produto</a>
-</div>
+<h2 class="mb-3">Produtos</h2>
 
-<form method="get" class="row g-2 mb-3 align-items-center">
+<form method="get" class="row g-2 mb-4 align-items-center">
     <div class="col-md-4">
         <input type="text" name="busca" class="form-control" placeholder="Buscar por nome..." value="{{ busca or '' }}" onchange="this.form.submit()">
     </div>
@@ -17,6 +14,9 @@
                 <option value="{{ cat.id }}" {% if categoria_selecionada == cat.id %}selected{% endif %}>{{ cat.nome }}</option>
             {% endfor %}
         </select>
+    </div>
+    <div class="col-auto">
+        <a href="{{ url_for('rotas.novo_produto') }}" class="btn btn-primary">Novo Produto</a>
     </div>
 </form>
 
