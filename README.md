@@ -8,13 +8,15 @@ Cadastro, edição e exclusão de categorias e produtos.
 
 Visualização do catálogo com busca e filtro por categoria.
 
-Carrinho de compras.
+Carrinho de compras com confirmação ao limpar.
 
-Cadastro e edição de clientes.
+Cadastro, edição e busca de clientes por nome.
 
 Finalização de pedidos.
 
-Acompanhamento e atualização do status das entregas.
+Acompanhamento, atualização de status e exclusão de pedidos.
+
+Busca de pedidos por número e filtro por status.
 
 Histórico de pedidos.
 
@@ -80,4 +82,4 @@ Cancele um pedido e verifique se o estoque voltou.
 
 Exclua um pedido e depois exclua o cliente.
 
-Teste as buscas e filtros do catálogo e da lista de pedidos.
+Teste as buscas e filtros do catálogo, clientes, produtos e pedidos.
