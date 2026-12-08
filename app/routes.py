@@ -22,7 +22,17 @@ def catalogo():
 
     produtos = query.order_by(Produto.nome).all()
     categorias = Categoria.query.order_by(Categoria.nome).all()
-    return render_template('catalogo.html', produtos=produtos, categorias=categorias,
+
+    grupos = {}
+    for produto in produtos:
+        cat = produto.categoria
+        if cat.id not in grupos:
+            grupos[cat.id] = {'categoria': cat, 'produtos': []}
+        grupos[cat.id]['produtos'].append(produto)
+
+    grupos_ordenados = sorted(grupos.values(), key=lambda g: g['categoria'].nome)
+
+    return render_template('catalogo.html', grupos=grupos_ordenados, categorias=categorias,
                            categoria_selecionada=categoria_id, busca=busca)
 
 @rotas.route('/adicionar-ao-carrinho/<int:produto_id>', methods=['POST'])
