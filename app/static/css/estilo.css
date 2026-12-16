@@ -66,12 +66,6 @@ body {
     background-color: #f1f3f5;
 }
 
-h4 {
-    color: #343a40;
-    border-bottom: 2px solid #ced4da;
-    padding-bottom: 6px;
-}
-
 .badge {
     font-weight: 500;
 }
