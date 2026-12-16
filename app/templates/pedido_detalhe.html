@@ -39,17 +39,18 @@
 </table>
 
 <h4 class="mt-4">Atualizar Status</h4>
-<form method="post" action="{{ url_for('rotas.atualizar_status', pedido_id=pedido.id) }}" class="d-flex gap-2">
-    <select name="status" class="form-select" style="max-width: 200px;">
-        <option value="pendente" {% if pedido.status == 'pendente' %}selected{% endif %}>Pendente</option>
-        <option value="preparando" {% if pedido.status == 'preparando' %}selected{% endif %}>Preparando</option>
-        <option value="em_entrega" {% if pedido.status == 'em_entrega' %}selected{% endif %}>Em entrega</option>
-        <option value="entregue" {% if pedido.status == 'entregue' %}selected{% endif %}>Entregue</option>
-        <option value="cancelado" {% if pedido.status == 'cancelado' %}selected{% endif %}>Cancelado</option>
-    </select>
-    <button type="submit" class="btn btn-primary">Atualizar</button>
-</form>
-
-<a href="{{ url_for('rotas.excluir_pedido', pedido_id=pedido.id) }}" class="btn btn-danger mt-3" onclick="return confirm('Excluir este pedido permanentemente?')">Excluir Pedido</a>
-<a href="{{ url_for('rotas.pedidos') }}" class="btn btn-outline-secondary mt-3">Voltar para Pedidos</a>
+<div class="d-flex gap-2 align-items-center flex-wrap">
+    <form method="post" action="{{ url_for('rotas.atualizar_status', pedido_id=pedido.id) }}" class="d-flex gap-2">
+        <select name="status" class="form-select" style="max-width: 200px;">
+            <option value="pendente" {% if pedido.status == 'pendente' %}selected{% endif %}>Pendente</option>
+            <option value="preparando" {% if pedido.status == 'preparando' %}selected{% endif %}>Preparando</option>
+            <option value="em_entrega" {% if pedido.status == 'em_entrega' %}selected{% endif %}>Em entrega</option>
+            <option value="entregue" {% if pedido.status == 'entregue' %}selected{% endif %}>Entregue</option>
+            <option value="cancelado" {% if pedido.status == 'cancelado' %}selected{% endif %}>Cancelado</option>
+        </select>
+        <button type="submit" class="btn btn-success">Atualizar</button>
+    </form>
+    <a href="{{ url_for('rotas.excluir_pedido', pedido_id=pedido.id) }}" class="btn btn-danger" onclick="return confirm('Excluir este pedido permanentemente?')">Excluir Pedido</a>
+    <a href="{{ url_for('rotas.pedidos') }}" class="btn btn-outline-secondary">Voltar para Pedidos</a>
+</div>
 {% endblock %}

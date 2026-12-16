@@ -38,12 +38,38 @@ body {
 }
 
 .card {
-    border: 1px solid #e9ecef;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    border: 1px solid #ced4da;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    background-color: #f8f9fa;
+}
+
+.card-body {
+    background-color: #f8f9fa;
 }
 
 .table th {
-    background-color: #f8f9fa;
+    background-color: #dee2e6 !important;
+    border-color: #ced4da;
+    color: #212529;
+}
+
+.table-bordered {
+    border-color: #ced4da;
+}
+
+.table-bordered td,
+.table-bordered th {
+    border-color: #ced4da;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: #f1f3f5;
+}
+
+h4 {
+    color: #343a40;
+    border-bottom: 2px solid #ced4da;
+    padding-bottom: 6px;
 }
 
 .badge {
@@ -52,4 +78,15 @@ body {
 
 .text-primary {
     color: #dc3545 !important;
+}
+
+.form-control,
+.form-select {
+    border-color: #ced4da;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
 }
