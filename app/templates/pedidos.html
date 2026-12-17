@@ -48,7 +48,7 @@
             </td>
             <td>R$ {{ "%.2f"|format(pedido.total) }}</td>
             <td>
-                <a href="{{ url_for('rotas.detalhe_pedido', pedido_id=pedido.id) }}" class="btn btn-sm btn-primary">Detalhes</a>
+                <a href="{{ url_for('rotas.detalhe_pedido', pedido_id=pedido.id) }}" class="btn btn-sm btn-success">Detalhes</a>
                 <a href="{{ url_for('rotas.excluir_pedido', pedido_id=pedido.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Excluir este pedido permanentemente?')">Excluir</a>
             </td>
         </tr>

@@ -28,7 +28,7 @@
             <td>{{ cliente.telefone or '-' }}</td>
             <td>{{ cliente.endereco or '-' }}</td>
             <td>
-                <a href="{{ url_for('rotas.editar_cliente', cliente_id=cliente.id) }}" class="btn btn-sm btn-primary">Editar</a>
+                <a href="{{ url_for('rotas.editar_cliente', cliente_id=cliente.id) }}" class="btn btn-sm btn-success">Editar</a>
                 <a href="{{ url_for('rotas.excluir_cliente', cliente_id=cliente.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Excluir este cliente?')">Excluir</a>
             </td>
         </tr>
