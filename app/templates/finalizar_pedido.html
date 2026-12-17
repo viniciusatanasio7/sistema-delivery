@@ -13,7 +13,6 @@
             {% endfor %}
         </select>
     </div>
-    <p class="text-muted small">Não encontrou o cliente? <a href="{{ url_for('rotas.novo_cliente') }}">Cadastre um novo</a>.</p>
     <button type="submit" class="btn btn-success">Confirmar Pedido</button>
     <a href="{{ url_for('rotas.carrinho') }}" class="btn btn-secondary">Voltar ao Carrinho</a>
 </form>
