@@ -51,6 +51,6 @@
         <button type="submit" class="btn btn-success">Atualizar</button>
     </form>
     <a href="{{ url_for('rotas.excluir_pedido', pedido_id=pedido.id) }}" class="btn btn-danger" onclick="return confirm('Excluir este pedido permanentemente?')">Excluir Pedido</a>
-    <a href="{{ url_for('rotas.pedidos') }}" class="btn btn-outline-secondary">Voltar para Pedidos</a>
+    <a href="{{ url_for('rotas.pedidos') }}" class="btn btn-secondary">Voltar para Pedidos</a>
 </div>
 {% endblock %}

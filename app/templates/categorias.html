@@ -26,7 +26,7 @@
             <td>{{ categoria.nome }}</td>
             <td>{{ categoria.produtos|length }}</td>
             <td>
-                <a href="{{ url_for('rotas.excluir_categoria', categoria_id=categoria.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Excluir esta categoria?')">Excluir</a>
+                <a href="{{ url_for('rotas.excluir_categoria', categoria_id=categoria.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Excluir esta categoria?')">Excluir</a>
             </td>
         </tr>
         {% else %}

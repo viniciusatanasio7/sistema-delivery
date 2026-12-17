@@ -38,8 +38,8 @@
             <td>R$ {{ "%.2f"|format(produto.preco) }}</td>
             <td>{{ produto.estoque }}</td>
             <td>
-                <a href="{{ url_for('rotas.editar_produto', produto_id=produto.id) }}" class="btn btn-sm btn-outline-primary">Editar</a>
-                <a href="{{ url_for('rotas.excluir_produto', produto_id=produto.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Excluir este produto?')">Excluir</a>
+                <a href="{{ url_for('rotas.editar_produto', produto_id=produto.id) }}" class="btn btn-sm btn-primary">Editar</a>
+                <a href="{{ url_for('rotas.excluir_produto', produto_id=produto.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Excluir este produto?')">Excluir</a>
             </td>
         </tr>
         {% else %}

@@ -17,6 +17,6 @@
         <textarea name="endereco" class="form-control" rows="3">{{ cliente.endereco if cliente else '' }}</textarea>
     </div>
     <button type="submit" class="btn btn-success">Salvar</button>
-    <a href="{{ url_for('rotas.clientes') }}" class="btn btn-outline-secondary">Cancelar</a>
+    <a href="{{ url_for('rotas.clientes') }}" class="btn btn-secondary">Cancelar</a>
 </form>
 {% endblock %}

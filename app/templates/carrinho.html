@@ -22,12 +22,12 @@
             <td>
                 <form action="{{ url_for('rotas.atualizar_carrinho', produto_id=item.produto.id) }}" method="post" class="d-flex gap-1">
                     <input type="number" name="quantidade" value="{{ item.quantidade }}" min="1" max="{{ item.produto.estoque }}" class="form-control form-control-sm" style="width: 70px;">
-                    <button type="submit" class="btn btn-sm btn-outline-primary">Atualizar</button>
+                    <button type="submit" class="btn btn-sm btn-primary">Atualizar</button>
                 </form>
             </td>
             <td>R$ {{ "%.2f"|format(item.subtotal) }}</td>
             <td>
-                <a href="{{ url_for('rotas.remover_do_carrinho', produto_id=item.produto.id) }}" class="btn btn-sm btn-outline-danger">Remover</a>
+                <a href="{{ url_for('rotas.remover_do_carrinho', produto_id=item.produto.id) }}" class="btn btn-sm btn-danger">Remover</a>
             </td>
         </tr>
         {% endfor %}
@@ -45,8 +45,8 @@
 
 <div class="d-flex gap-2">
     <a href="{{ url_for('rotas.finalizar_pedido') }}" class="btn btn-success">Finalizar Pedido</a>
-    <a href="{{ url_for('rotas.limpar_carrinho') }}" class="btn btn-outline-danger" onclick="return confirm('Limpar carrinho?')">Limpar Carrinho</a>
-    <a href="{{ url_for('rotas.catalogo') }}" class="btn btn-outline-secondary">Continuar Comprando</a>
+    <a href="{{ url_for('rotas.limpar_carrinho') }}" class="btn btn-danger" onclick="return confirm('Limpar carrinho?')">Limpar Carrinho</a>
+    <a href="{{ url_for('rotas.catalogo') }}" class="btn btn-secondary">Continuar Comprando</a>
 </div>
 {% else %}
 <div class="alert alert-info">
