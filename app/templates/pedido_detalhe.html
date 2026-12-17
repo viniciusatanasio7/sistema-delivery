@@ -3,16 +3,20 @@
 {% block conteudo %}
 <h2>Pedido Nº {{ pedido.id }}</h2>
 
-<div class="row mb-4">
-    <div class="col-md-6">
-        <p><strong>Cliente:</strong> {{ pedido.cliente.nome }}</p>
-        <p><strong>Telefone:</strong> {{ pedido.cliente.telefone or '-' }}</p>
-        <p><strong>Endereço:</strong> {{ pedido.cliente.endereco or '-' }}</p>
-    </div>
-    <div class="col-md-6">
-        <p><strong>Data:</strong> {{ pedido.data.strftime('%d/%m/%Y') }}</p>
-        <p><strong>Status:</strong> {{ pedido.status|replace('_', ' ')|title }}</p>
-        <p><strong>Total:</strong> R$ {{ "%.2f"|format(pedido.total) }}</p>
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p class="mb-2"><strong>Cliente:</strong> {{ pedido.cliente.nome }}</p>
+                <p class="mb-2"><strong>Telefone:</strong> {{ pedido.cliente.telefone or '-' }}</p>
+                <p class="mb-0"><strong>Endereço:</strong> {{ pedido.cliente.endereco or '-' }}</p>
+            </div>
+            <div class="col-md-6">
+                <p class="mb-2"><strong>Data:</strong> {{ pedido.data.strftime('%d/%m/%Y') }}</p>
+                <p class="mb-2"><strong>Status:</strong> {{ pedido.status|replace('_', ' ')|title }}</p>
+                <p class="mb-0"><strong>Total:</strong> R$ {{ "%.2f"|format(pedido.total) }}</p>
+            </div>
+        </div>
     </div>
 </div>
 
