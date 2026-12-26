@@ -8,7 +8,7 @@ body {
 }
 
 .navbar {
-    background: linear-gradient(to right, #dc3545, #a71d2a, #6f101a) !important;
+    background: linear-gradient(to right, #97000f, #590009, #330000) !important;
     border-bottom: none !important;
 }
 
@@ -21,8 +21,8 @@ body {
 }
 
 .navbar-nav .nav-link.active {
-    background-color: rgba(0, 0, 0, 0.2);
-    border-radius: 10px;
+    background-color: rgb(180, 0, 0);
+    border-radius: 15px;
     font-weight: 600;
 }
 
