@@ -19,12 +19,24 @@
             </button>
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('rotas.catalogo') }}">Catálogo</a></li>
-                    <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('rotas.produtos') }}">Produtos</a></li>
-                    <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('rotas.categorias') }}">Categorias</a></li>
-                    <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('rotas.clientes') }}">Clientes</a></li>
-                    <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('rotas.carrinho') }}">Carrinho</a></li>
-                    <li class="nav-item"><a class="nav-link text-white" href="{{ url_for('rotas.pedidos') }}">Pedidos</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white {% if request.endpoint == 'rotas.catalogo' %}active{% endif %}" href="{{ url_for('rotas.catalogo') }}">Catálogo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white {% if request.endpoint == 'rotas.carrinho' %}active{% endif %}" href="{{ url_for('rotas.carrinho') }}">Carrinho</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white {% if request.endpoint in ['rotas.clientes', 'rotas.novo_cliente', 'rotas.editar_cliente'] %}active{% endif %}" href="{{ url_for('rotas.clientes') }}">Clientes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white {% if request.endpoint in ['rotas.pedidos', 'rotas.detalhe_pedido'] %}active{% endif %}" href="{{ url_for('rotas.pedidos') }}">Pedidos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white {% if request.endpoint in ['rotas.produtos', 'rotas.novo_produto', 'rotas.editar_produto'] %}active{% endif %}" href="{{ url_for('rotas.produtos') }}">Produtos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white {% if request.endpoint in ['rotas.categorias', 'rotas.nova_categoria', 'rotas.editar_categoria'] %}active{% endif %}" href="{{ url_for('rotas.categorias') }}">Categorias</a>
+                    </li>
                 </ul>
             </div>
         </div>
