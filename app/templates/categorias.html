@@ -3,12 +3,12 @@
 {% block conteudo %}
 <h2>Categorias</h2>
 
-<form method="post" action="{{ url_for('rotas.nova_categoria') }}" class="row g-2 mb-4">
+<form method="get" class="row g-2 mb-3 align-items-center">
     <div class="col-md-4">
-        <input type="text" name="nome" class="form-control" placeholder="Nome da nova categoria" required>
+        <input type="text" name="busca" class="form-control" placeholder="Buscar por nome..." value="{{ busca or '' }}" onchange="this.form.submit()">
     </div>
     <div class="col-auto">
-        <button type="submit" class="btn btn-primary">Adicionar</button>
+        <a href="{{ url_for('rotas.nova_categoria') }}" class="btn btn-primary">Nova Categoria</a>
     </div>
 </form>
 
@@ -26,6 +26,7 @@
             <td>{{ categoria.nome }}</td>
             <td>{{ categoria.produtos|length }}</td>
             <td>
+                <a href="{{ url_for('rotas.editar_categoria', categoria_id=categoria.id) }}" class="btn btn-sm btn-success">Editar</a>
                 <a href="{{ url_for('rotas.excluir_categoria', categoria_id=categoria.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Excluir esta categoria?')">Excluir</a>
             </td>
         </tr>

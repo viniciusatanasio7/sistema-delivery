@@ -333,30 +333,53 @@ def excluir_produto(produto_id):
 
 @rotas.route('/categorias')
 def categorias():
-    lista = Categoria.query.order_by(Categoria.nome).all()
-    return render_template('categorias.html', categorias=lista)
+    busca = request.args.get('busca', '')
+    query = Categoria.query
+    if busca:
+        query = query.filter(Categoria.nome.ilike(f'%{busca}%'))
+    lista = query.order_by(Categoria.nome).all()
+    return render_template('categorias.html', categorias=lista, busca=busca)
 
-@rotas.route('/categoria/nova', methods=['POST'])
+@rotas.route('/categoria/nova', methods=['GET', 'POST'])
 def nova_categoria():
-    nome = request.form.get('nome', '').strip()
-    if not nome:
-        flash('Nome da categoria é obrigatório.', 'erro')
+    if request.method == 'POST':
+        nome = request.form.get('nome', '').strip()
+        if not nome:
+            flash('Nome da categoria é obrigatório.', 'erro')
+            return redirect(url_for('rotas.nova_categoria'))
+        if Categoria.query.filter_by(nome=nome).first():
+            flash('Categoria já existe.', 'erro')
+            return redirect(url_for('rotas.nova_categoria'))
+        categoria = Categoria(nome=nome)
+        db.session.add(categoria)
+        db.session.commit()
+        flash('Categoria criada.', 'sucesso')
         return redirect(url_for('rotas.categorias'))
-    if Categoria.query.filter_by(nome=nome).first():
-        flash('Categoria já existe.', 'erro')
-        return redirect(url_for('rotas.categorias'))
+    return render_template('categoria_form.html', categoria=None)
 
-    categoria = Categoria(nome=nome)
-    db.session.add(categoria)
-    db.session.commit()
-    flash('Categoria criada.', 'sucesso')
-    return redirect(url_for('rotas.categorias'))
+@rotas.route('/categoria/editar/<int:categoria_id>', methods=['GET', 'POST'])
+def editar_categoria(categoria_id):
+    categoria = Categoria.query.get_or_404(categoria_id)
+    if request.method == 'POST':
+        nome = request.form.get('nome', '').strip()
+        if not nome:
+            flash('Nome da categoria é obrigatório.', 'erro')
+            return redirect(url_for('rotas.editar_categoria', categoria_id=categoria.id))
+        outra = Categoria.query.filter(Categoria.nome == nome, Categoria.id != categoria.id).first()
+        if outra:
+            flash('Já existe uma categoria com esse nome.', 'erro')
+            return redirect(url_for('rotas.editar_categoria', categoria_id=categoria.id))
+        categoria.nome = nome
+        db.session.commit()
+        flash('Categoria atualizada.', 'sucesso')
+        return redirect(url_for('rotas.categorias'))
+    return render_template('categoria_form.html', categoria=categoria)
 
 @rotas.route('/categoria/excluir/<int:categoria_id>')
 def excluir_categoria(categoria_id):
     categoria = Categoria.query.get_or_404(categoria_id)
     if categoria.produtos:
-        flash('Não é possível excluir categoria com produtos associados.', 'erro')
+        flash('Não é possível excluir categoria com produtos.', 'erro')
         return redirect(url_for('rotas.categorias'))
     db.session.delete(categoria)
     db.session.commit()
