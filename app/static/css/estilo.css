@@ -1,10 +1,27 @@
 body {
     background-color: #ffffff;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-weight: 500;
+    color: #212529;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+}
+
+.fw-bold,
+strong,
+b {
+    font-weight: 800 !important;
+}
+
+.btn {
+    font-weight: 600;
 }
 
 .navbar-brand {
     color: #ffffff !important;
+    font-weight: 600;
 }
 
 .navbar {
@@ -29,6 +46,7 @@ body {
 
 .nav-link {
     color: #ffffff !important;
+    font-weight: 600;
 }
 
 .nav-link:hover {
@@ -67,9 +85,25 @@ body {
     background-color: #f8f9fa;
 }
 
+.table {
+    background-color: #ffffff;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #ced4da;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
 .table th {
-    background-color: #dee2e6 !important;
-    border-color: #ced4da;
+    background-color: #343a40 !important;
+    border-color: #343a40;
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+.table td {
+    background-color: #ffffff;
+    border-color: #dee2e6;
     color: #212529;
 }
 
@@ -79,15 +113,19 @@ body {
 
 .table-bordered td,
 .table-bordered th {
-    border-color: #ced4da;
+    border-color: #dee2e6;
 }
 
 .table-striped > tbody > tr:nth-of-type(odd) > * {
-    background-color: #f1f3f5;
+    background-color: #ffffff;
+}
+
+.table-striped > tbody > tr:nth-of-type(even) > * {
+    background-color: #ffffff;
 }
 
 .badge {
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .text-primary {
@@ -97,6 +135,7 @@ body {
 .form-control,
 .form-select {
     border-color: #ced4da;
+    font-weight: 500;
 }
 
 .form-control:focus,
