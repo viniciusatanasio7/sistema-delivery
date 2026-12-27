@@ -86,42 +86,69 @@ b {
 }
 
 .table {
+    width: 100%;
     background-color: #ffffff;
-    border-collapse: separate;
-    border-spacing: 0;
+    border-collapse: collapse;
     border: 1px solid #ced4da;
     border-radius: 10px;
     overflow: hidden;
 }
 
-.table th {
+.table thead th {
     background-color: #343a40 !important;
-    border-color: #343a40;
     color: #ffffff !important;
     font-weight: 700;
+    border: none !important;
+    border-bottom: 1px solid #2b3035 !important;
 }
 
-.table td {
-    background-color: #ffffff;
-    border-color: #dee2e6;
+.table tbody td {
+    background-color: #ffffff !important;
     color: #212529;
+    border: 1px solid #dee2e6 !important;
+}
+
+.table tfoot th,
+.table tfoot td {
+    background-color: #343a40 !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    border: none !important;
 }
 
 .table-bordered {
-    border-color: #ced4da;
+    border: 1px solid #ced4da !important;
 }
 
-.table-bordered td,
-.table-bordered th {
-    border-color: #dee2e6;
+.table-bordered > :not(caption) > * > * {
+    border-width: 1px 0 !important;
 }
 
-.table-striped > tbody > tr:nth-of-type(odd) > * {
-    background-color: #ffffff;
+.table-bordered tbody td {
+    border: 1px solid #dee2e6 !important;
 }
 
+.table-striped > tbody > tr:nth-of-type(odd) > *,
 .table-striped > tbody > tr:nth-of-type(even) > * {
-    background-color: #ffffff;
+    background-color: #ffffff !important;
+}
+
+.table thead tr:first-child th:first-child {
+    border-top-left-radius: 10px;
+}
+
+.table thead tr:first-child th:last-child {
+    border-top-right-radius: 10px;
+}
+
+.table tbody tr:last-child td:first-child,
+.table tfoot tr:last-child th:first-child {
+    border-bottom-left-radius: 10px;
+}
+
+.table tbody tr:last-child td:last-child,
+.table tfoot tr:last-child th:last-child {
+    border-bottom-right-radius: 10px;
 }
 
 .badge {
