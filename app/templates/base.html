@@ -42,22 +42,24 @@
         </div>
     </nav>
 
-    <div class="container mt-4">
-        {% with mensagens = get_flashed_messages(with_categories=true) %}
-            {% if mensagens %}
-                {% for categoria, mensagem in mensagens %}
-                    <div class="alert alert-{{ 'success' if categoria == 'sucesso' else 'danger' }} alert-dismissible fade show" role="alert">
-                        {{ mensagem }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
+    <div class="conteudo-principal">
+        <div class="container mt-4">
+            {% with mensagens = get_flashed_messages(with_categories=true) %}
+                {% if mensagens %}
+                    {% for categoria, mensagem in mensagens %}
+                        <div class="alert alert-{{ 'success' if categoria == 'sucesso' else 'danger' }} alert-dismissible fade show" role="alert">
+                            {{ mensagem }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
 
-        {% block conteudo %}{% endblock %}
+            {% block conteudo %}{% endblock %}
+        </div>
     </div>
 
-    <footer class="text-center mt-5 py-3" style="background: linear-gradient(to right, #a10010, #590009, #330000); color: #ffffff;">
+    <footer class="text-center py-3" style="background: linear-gradient(to right, #a10010, #590009, #330000); color: #ffffff;">
         <small>• Sistema de Delivery - Vinicius Atanásio</small>
     </footer>
 

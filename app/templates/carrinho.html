@@ -20,7 +20,7 @@
             <td>{{ item.produto.nome }}</td>
             <td>R$ {{ "%.2f"|format(item.produto.preco) }}</td>
             <td>
-                <form action="{{ url_for('rotas.atualizar_carrinho', produto_id=item.produto.id) }}" method="post" class="d-flex gap-1">
+                <form action="{{ url_for('rotas.atualizar_carrinho', produto_id=item.produto.id) }}" method="post" class="d-flex gap-1 justify-content-center align-items-center">
                     <input type="number" name="quantidade" value="{{ item.quantidade }}" min="1" max="{{ item.produto.estoque }}" class="form-control form-control-sm" style="width: 70px;">
                     <button type="submit" class="btn btn-sm btn-primary">Atualizar</button>
                 </form>
@@ -32,12 +32,12 @@
         </tr>
         {% endfor %}
     </tbody>
-    <tfoot>
-        <tr>
-            <th colspan="5" class="text-end">Total: R$ {{ "%.2f"|format(total) }}</th>
-        </tr>
-    </tfoot>
 </table>
+
+<p class="fs-5 mb-3">
+    <strong>Total:</strong>
+    <span class="text-danger fw-bold">R$ {{ "%.2f"|format(total) }}</span>
+</p>
 
 <div class="d-flex gap-2 justify-content-between">
     <div class="d-flex gap-2">

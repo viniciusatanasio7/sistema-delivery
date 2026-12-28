@@ -1,8 +1,19 @@
+html, body {
+    height: 100%;
+}
+
 body {
     background-color: #ffffff;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     font-weight: 500;
     color: #212529;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.conteudo-principal {
+    flex: 1;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -149,6 +160,12 @@ b {
 .table tbody tr:last-child td:last-child,
 .table tfoot tr:last-child th:last-child {
     border-bottom-right-radius: 10px;
+}
+
+.table th,
+.table td {
+    text-align: center;
+    vertical-align: middle;
 }
 
 .badge {
