@@ -13,7 +13,11 @@
             {% endfor %}
         </select>
     </div>
-    <button type="submit" class="btn btn-success">Confirmar Pedido</button>
-    <a href="{{ url_for('rotas.carrinho') }}" class="btn btn-secondary">Voltar ao Carrinho</a>
+    <button type="submit" class="btn btn-success">
+        <i class="bi bi-check-lg"></i> Confirmar Pedido
+    </button>
+    <a href="{{ url_for('rotas.carrinho') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Voltar ao Carrinho
+    </a>
 </form>
 {% endblock %}

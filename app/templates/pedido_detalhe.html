@@ -53,10 +53,16 @@
                 <option value="entregue" {% if pedido.status == 'entregue' %}selected{% endif %}>Entregue</option>
                 <option value="cancelado" {% if pedido.status == 'cancelado' %}selected{% endif %}>Cancelado</option>
             </select>
-            <button type="submit" class="btn btn-success">Atualizar</button>
+            <button type="submit" class="btn btn-success text-nowrap">
+                <i class="bi bi-check-lg"></i> Atualizar
+            </button>
         </form>
-        <a href="{{ url_for('rotas.excluir_pedido', pedido_id=pedido.id) }}" class="btn btn-danger" onclick="return confirm('Excluir este pedido permanentemente?')">Excluir Pedido</a>
+        <a href="{{ url_for('rotas.excluir_pedido', pedido_id=pedido.id) }}" class="btn btn-danger" onclick="return confirm('Excluir este pedido permanentemente?')">
+            <i class="bi bi-trash"></i> Excluir Pedido
+        </a>
     </div>
-    <a href="{{ url_for('rotas.pedidos') }}" class="btn btn-secondary">Voltar para Pedidos</a>
+    <a href="{{ url_for('rotas.pedidos') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Voltar para Pedidos
+    </a>
 </div>
 {% endblock %}

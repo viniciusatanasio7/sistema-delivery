@@ -16,7 +16,9 @@
         </select>
     </div>
     <div class="col-auto">
-        <a href="{{ url_for('rotas.novo_produto') }}" class="btn btn-primary">Novo Produto</a>
+        <a href="{{ url_for('rotas.novo_produto') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Novo Produto
+        </a>
     </div>
 </form>
 
@@ -38,8 +40,12 @@
             <td>R$ {{ "%.2f"|format(produto.preco) }}</td>
             <td>{{ produto.estoque }}</td>
             <td>
-                <a href="{{ url_for('rotas.editar_produto', produto_id=produto.id) }}" class="btn btn-sm btn-success">Editar</a>
-                <a href="{{ url_for('rotas.excluir_produto', produto_id=produto.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Excluir este produto?')">Excluir</a>
+                <a href="{{ url_for('rotas.editar_produto', produto_id=produto.id) }}" class="btn btn-sm btn-success">
+                    <i class="bi bi-pencil"></i> Editar
+                </a>
+                <a href="{{ url_for('rotas.excluir_produto', produto_id=produto.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Excluir este produto?')">
+                    <i class="bi bi-trash"></i> Excluir
+                </a>
             </td>
         </tr>
         {% else %}

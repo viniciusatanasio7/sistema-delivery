@@ -8,7 +8,9 @@
         <input type="text" name="busca" class="form-control" placeholder="Buscar por nome..." value="{{ busca or '' }}" onchange="this.form.submit()">
     </div>
     <div class="col-auto">
-        <a href="{{ url_for('rotas.novo_cliente') }}" class="btn btn-primary">Novo Cliente</a>
+        <a href="{{ url_for('rotas.novo_cliente') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Novo Cliente
+        </a>
     </div>
 </form>
 
@@ -28,8 +30,12 @@
             <td>{{ cliente.telefone or '-' }}</td>
             <td>{{ cliente.endereco or '-' }}</td>
             <td>
-                <a href="{{ url_for('rotas.editar_cliente', cliente_id=cliente.id) }}" class="btn btn-sm btn-success">Editar</a>
-                <a href="{{ url_for('rotas.excluir_cliente', cliente_id=cliente.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Excluir este cliente?')">Excluir</a>
+                <a href="{{ url_for('rotas.editar_cliente', cliente_id=cliente.id) }}" class="btn btn-sm btn-success">
+                    <i class="bi bi-pencil"></i> Editar
+                </a>
+                <a href="{{ url_for('rotas.excluir_cliente', cliente_id=cliente.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Excluir este cliente?')">
+                    <i class="bi bi-trash"></i> Excluir
+                </a>
             </td>
         </tr>
         {% else %}
