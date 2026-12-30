@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block titulo %}{{ 'Editar' if produto else 'Novo' }} Produto - Delivery{% endblock %}
 {% block conteudo %}
-<h2>{{ 'Editar Produto' if produto else 'Novo Produto' }}</h2>
+<h2 class="mb-3">{{ 'Editar Produto' if produto else 'Novo Produto' }}</h2>
 
 <form method="post">
     <div class="mb-3">
