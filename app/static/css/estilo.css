@@ -36,20 +36,21 @@ b {
 }
 
 .navbar {
-    background: linear-gradient(to right, #a10010, #590009, #330000) !important;
+    background-color: #dc3545 !important;
     border-bottom: none !important;
 }
 
 .navbar-nav .nav-item {
-    margin-right: 18px;
+    margin-right: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .navbar-nav .nav-item:last-child {
-    margin-right: 0;
+    border-right: none;
 }
 
 .navbar-nav .nav-link.active {
-    background-color: #cf0015;
+    background-color: #b02a37;
     color: #ffffff !important;
     border-radius: 10px;
     font-weight: 600;
@@ -66,7 +67,8 @@ b {
 }
 
 .nav-link:hover {
-    color: #d2d2d2 !important;
+    color: #ffffff !important;
+    opacity: 0.85;
 }
 
 .btn-primary {
@@ -79,10 +81,22 @@ b {
 .btn-primary:active,
 .btn-primary.active,
 .btn-primary:focus-visible {
-    background-color: #bb2d3b !important;
+    background-color: #b02a37 !important;
     border-color: #b02a37 !important;
     color: #ffffff !important;
     box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.35) !important;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-danger:hover,
+.btn-danger:focus,
+.btn-danger:active {
+    background-color: #b02a37 !important;
+    border-color: #b02a37 !important;
 }
 
 .btn-outline-primary {
@@ -93,24 +107,24 @@ b {
 .btn-outline-primary:hover {
     background-color: #dc3545;
     border-color: #dc3545;
-    color: #fff;
+    color: #ffffff;
 }
 
 .card {
-    border: 1px solid #ced4da;
+    border: 1px solid #dee2e6;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    background-color: #f8f9fa;
+    background-color: #ffffff;
 }
 
 .card-body {
-    background-color: #f8f9fa;
+    background-color: #ffffff;
 }
 
 .table {
     width: 100%;
     background-color: #ffffff;
     border-collapse: collapse;
-    border: 1px solid #ced4da;
+    border: 1px solid #dee2e6;
     border-radius: 10px;
     overflow: hidden;
 }
@@ -120,27 +134,26 @@ b {
     color: #ffffff !important;
     font-weight: 700;
     border: none !important;
-    border-bottom: 1px solid #2b3035 !important;
 }
 
 .table tbody td,
 .table-striped > tbody > tr:nth-of-type(odd) > *,
 .table-striped > tbody > tr:nth-of-type(even) > * {
     background-color: #ffffff !important;
-    color: #212529;
+    color: #000000;
     border: 1px solid #dee2e6 !important;
 }
 
 .table tfoot th,
 .table tfoot td {
-    background-color: #343a40 !important;
+    background-color: #000000 !important;
     color: #ffffff !important;
     font-weight: 700;
     border: none !important;
 }
 
 .table-bordered {
-    border: 1px solid #ced4da !important;
+    border: 1px solid #dee2e6 !important;
 }
 
 .table-bordered > :not(caption) > * > * {
@@ -175,17 +188,14 @@ b {
     vertical-align: middle;
 }
 
-.badge {
-    font-weight: 600;
-}
-
-.text-primary {
+.text-primary,
+.text-danger {
     color: #dc3545 !important;
 }
 
 .form-control,
 .form-select {
-    border-color: #ced4da;
+    border-color: #dee2e6;
     font-weight: 500;
 }
 
@@ -193,4 +203,26 @@ b {
 .form-select:focus {
     border-color: #dc3545;
     box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.status-texto {
+    font-weight: 600;
+}
+
+.status-cancelado {
+    color: #dc3545;
+}
+
+.status-entregue {
+    color: #198754;
+}
+
+.status-normal {
+    color: #000000;
+}
+
+.rodape {
+    background-color: #ffffff;
+    color: #6c757d;
+    border-top: 1px solid #dee2e6;
 }

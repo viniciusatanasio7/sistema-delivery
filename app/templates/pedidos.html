@@ -37,12 +37,10 @@
             <td>{{ pedido.cliente.nome }}</td>
             <td>{{ pedido.data.strftime('%d/%m/%Y') }}</td>
             <td>
-                <span class="badge 
-                    {% if pedido.status == 'pendente' %}bg-secondary
-                    {% elif pedido.status == 'preparando' %}bg-warning text-dark
-                    {% elif pedido.status == 'em_entrega' %}bg-info text-dark
-                    {% elif pedido.status == 'entregue' %}bg-success
-                    {% else %}bg-danger{% endif %}">
+                <span class="status-texto
+                    {% if pedido.status == 'cancelado' %}status-cancelado
+                    {% elif pedido.status == 'entregue' %}status-entregue
+                    {% else %}status-normal{% endif %}">
                     {{ pedido.status|replace('_', ' ')|title }}
                 </span>
             </td>
