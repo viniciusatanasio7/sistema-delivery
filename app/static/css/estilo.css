@@ -75,7 +75,7 @@ b {
 }
 
 .navbar-nav .nav-link.active:hover {
-    background-color: #b02a37;
+    background-color: rgba(0, 0, 0, 0.10);
 }
 
 .btn-primary {
