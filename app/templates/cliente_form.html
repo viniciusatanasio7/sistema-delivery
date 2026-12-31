@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 {% block titulo %}{{ 'Editar' if cliente else 'Novo' }} Cliente - Delivery{% endblock %}
 {% block conteudo %}
-<h2 class="text-center mb-3">{{ 'Editar Cliente' if cliente else 'Novo Cliente' }}</h2>
+<h2 class="text-center mb-3">
+    <i class="bi bi-people text-danger"></i> {{ 'Editar Cliente' if cliente else 'Novo Cliente' }}
+</h2>
 
 <form method="post">
     <div class="mb-3">

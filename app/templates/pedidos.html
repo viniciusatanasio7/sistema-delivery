@@ -1,14 +1,16 @@
 {% extends "base.html" %}
 {% block titulo %}Pedidos - Delivery{% endblock %}
 {% block conteudo %}
-<h2 class="text-center mb-3">Pedidos</h2>
+<h2 class="text-center mb-3">
+    <i class="bi bi-clipboard-check text-danger"></i> Pedidos
+</h2>
 
 <form method="get" class="row g-2 mb-4 align-items-center">
     <div class="col">
         <input type="text" name="busca" class="form-control" placeholder="Buscar por número do pedido..." value="{{ busca or '' }}" onchange="this.form.submit()">
     </div>
     <div class="col-auto">
-        <select name="status" class="form-select" onchange="this.form.submit()">
+        <select name="status" class="form-select" onchange="this.form.submit()" style="min-width: 180px;">
             <option value="">Todos os status</option>
             <option value="pendente" {% if status_filtro == 'pendente' %}selected{% endif %}>Pendente</option>
             <option value="preparando" {% if status_filtro == 'preparando' %}selected{% endif %}>Preparando</option>
