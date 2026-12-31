@@ -14,6 +14,7 @@ body {
 
 .conteudo-principal {
     flex: 1;
+    padding-bottom: 40px;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -222,4 +223,7 @@ b {
     background-color: #ffffff;
     color: #6c757d;
     border-top: 1px solid #dee2e6;
+    margin-top: 40px;
+    padding-top: 16px;
+    padding-bottom: 16px;
 }

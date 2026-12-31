@@ -124,16 +124,43 @@ def finalizar_pedido():
 
         total = 0.0
         itens_para_salvar = []
-        for produto_id_str, quantidade in carrinho.items():
-            produto = Produto.query.get(int(produto_id_str))
-            if not produto or produto.estoque < quantidade:
-                flash(f'Estoque insuficiente para {produto.nome if produto else "produto"}.', 'erro')
+
+        for produto_id_str, quantidade in list(carrinho.items()):
+            try:
+                produto_id = int(produto_id_str)
+                quantidade = int(quantidade)
+            except (TypeError, ValueError):
+                continue
+
+            if quantidade < 1:
+                continue
+
+            produto = Produto.query.get(produto_id)
+            if not produto:
+                flash('Um item do carrinho não existe mais. Limpe o carrinho e tente de novo.', 'erro')
+                session.pop('carrinho', None)
+                return redirect(url_for('rotas.catalogo'))
+
+            if produto.estoque < quantidade:
+                flash(f'Estoque insuficiente para {produto.nome}. Disponível: {produto.estoque}.', 'erro')
                 return redirect(url_for('rotas.carrinho'))
+
             subtotal = produto.preco * quantidade
             total += subtotal
             itens_para_salvar.append((produto, quantidade))
 
-        pedido = Pedido(cliente_id=cliente.id, total=total, status='pendente')
+        if not itens_para_salvar:
+            flash('Carrinho inválido. Adicione os produtos de novo.', 'erro')
+            session.pop('carrinho', None)
+            return redirect(url_for('rotas.catalogo'))
+
+        observacao = request.form.get('observacao', '').strip()
+        pedido = Pedido(
+            cliente_id=cliente.id,
+            total=total,
+            status='pendente',
+            observacao=observacao or None
+        )
         db.session.add(pedido)
         db.session.flush()
 
@@ -145,7 +172,7 @@ def finalizar_pedido():
                 preco_unitario=produto.preco
             )
             db.session.add(item)
-            produto.estoque -= quantidade  # Atualiza estoque
+            produto.estoque -= quantidade
 
         db.session.commit()
         session.pop('carrinho', None)

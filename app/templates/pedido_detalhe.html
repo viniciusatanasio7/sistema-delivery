@@ -42,6 +42,15 @@
     </tbody>
 </table>
 
+<div class="card mb-4 mt-3">
+    <div class="card-body">
+        <p class="mb-0">
+            <strong>Observação:</strong>
+            {{ pedido.observacao if pedido.observacao else 'Nenhuma observação.' }}
+        </p>
+    </div>
+</div>
+
 <h4 class="mt-4">Atualizar Status</h4>
 <div class="d-flex gap-2 align-items-center flex-wrap justify-content-between">
     <div class="d-flex gap-2 align-items-center flex-wrap">

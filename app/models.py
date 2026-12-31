@@ -40,6 +40,7 @@ class Pedido(db.Model):
     data = db.Column(db.DateTime, default=datetime.now)
     status = db.Column(db.String(50), default='pendente')  # pendente, preparando, em_entrega, entregue, cancelado
     total = db.Column(db.Float, default=0.0)
+    observacao = db.Column(db.Text)
     itens = db.relationship('ItemPedido', backref='pedido', lazy=True, cascade='all, delete-orphan')
 
     def __repr__(self):
