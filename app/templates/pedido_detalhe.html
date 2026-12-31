@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block titulo %}Pedido Nº {{ pedido.id }} - Delivery{% endblock %}
 {% block conteudo %}
-<h2 class="mb-3">Pedido Nº {{ pedido.id }}</h2>
+<h2 class="text-center mb-3">Pedido Nº {{ pedido.id }}</h2>
 
 <div class="card mb-4">
     <div class="card-body">
@@ -20,30 +20,18 @@
     </div>
 </div>
 
-<h4>Itens</h4>
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>Produto</th>
-            <th>Qtd</th>
-            <th>Preço Unitário</th>
-            <th>Subtotal</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for item in pedido.itens %}
-        <tr>
-            <td>{{ item.produto.nome }}</td>
-            <td>{{ item.quantidade }}</td>
-            <td>R$ {{ "%.2f"|format(item.preco_unitario) }}</td>
-            <td>R$ {{ "%.2f"|format(item.preco_unitario * item.quantidade) }}</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
-
-<div class="card mb-4 mt-3">
+<h4 class="text-center">Itens</h4>
+<div class="card mb-4">
     <div class="card-body">
+        {% for item in pedido.itens %}
+        <p class="mb-2">
+            <strong>{{ item.produto.nome }}</strong>
+            — Qtd: {{ item.quantidade }}
+            — R$ {{ "%.2f"|format(item.preco_unitario) }}
+            — Subtotal: R$ {{ "%.2f"|format(item.preco_unitario * item.quantidade) }}
+        </p>
+        {% endfor %}
+        <hr>
         <p class="mb-0">
             <strong>Observação:</strong>
             {{ pedido.observacao if pedido.observacao else 'Nenhuma observação.' }}

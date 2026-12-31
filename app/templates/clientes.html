@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block titulo %}Clientes - Delivery{% endblock %}
 {% block conteudo %}
-<h2 class="mb-3">Clientes</h2>
+<h2 class="text-center mb-3">Clientes</h2>
 
 <form method="get" class="row g-2 mb-4 align-items-center">
-    <div class="col-md-4">
+    <div class="col">
         <input type="text" name="busca" class="form-control" placeholder="Buscar por nome..." value="{{ busca or '' }}" onchange="this.form.submit()">
     </div>
     <div class="col-auto">
