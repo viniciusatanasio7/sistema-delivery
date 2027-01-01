@@ -6,6 +6,7 @@
 </h2>
 <p class="text-center text-muted mb-3">Veja os detalhes e atualize o status.</p>
 
+<h4 class="text-center">Dados do Pedido</h4>
 <div class="card mb-4">
     <div class="card-body">
         <div class="row">
@@ -28,10 +29,8 @@
     <div class="card-body">
         {% for item in pedido.itens %}
         <p class="mb-2">
-            <strong>{{ item.produto.nome }}</strong>
-            — Qtd: {{ item.quantidade }}
-            — R$ {{ "%.2f"|format(item.preco_unitario) }}
-            — Subtotal: R$ {{ "%.2f"|format(item.preco_unitario * item.quantidade) }}
+            <strong>{{ item.quantidade }}x {{ item.produto.nome }}</strong>
+            — R$ {{ "%.2f"|format(item.preco_unitario * item.quantidade) }}
         </p>
         {% endfor %}
         <hr>
@@ -42,7 +41,6 @@
     </div>
 </div>
 
-<h4 class="mt-4">Atualizar Status</h4>
 <div class="d-flex gap-2 align-items-center flex-wrap justify-content-between">
     <div class="d-flex gap-2 align-items-center flex-wrap">
         <form method="post" action="{{ url_for('rotas.atualizar_status', pedido_id=pedido.id) }}" class="d-flex gap-2">
@@ -54,7 +52,7 @@
                 <option value="cancelado" {% if pedido.status == 'cancelado' %}selected{% endif %}>Cancelado</option>
             </select>
             <button type="submit" class="btn btn-success text-nowrap">
-                <i class="bi bi-check-lg"></i> Atualizar
+                <i class="bi bi-check-lg"></i> Atualizar Status
             </button>
         </form>
         <a href="{{ url_for('rotas.excluir_pedido', pedido_id=pedido.id) }}" class="btn btn-danger" onclick="return confirm('Excluir este pedido permanentemente?')">

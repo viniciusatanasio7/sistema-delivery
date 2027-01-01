@@ -27,34 +27,38 @@
 
 {% if grupos %}
     {% for grupo in grupos %}
-    <h4 class="text-center mt-4 mb-3">
-        <i class="bi bi-tag text-danger"></i> {{ grupo.categoria.nome }}
-    </h4>
-    <div class="row">
-        {% for produto in grupo.produtos %}
-        <div class="col-md-6 mb-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <div>
-                            <h5 class="card-title mb-1">{{ produto.nome }}</h5>
-                            <p class="card-text text-muted small mb-2">{{ produto.descricao or 'Sem descrição' }}</p>
-                            <p class="small mb-0">Estoque: {{ produto.estoque }}</p>
-                        </div>
-                        <div class="text-end">
-                            <p class="fw-bold text-danger mb-2">R$ {{ "%.2f"|format(produto.preco) }}</p>
-                            <form action="{{ url_for('rotas.adicionar_ao_carrinho', produto_id=produto.id) }}" method="post" class="d-flex gap-2 justify-content-end">
-                                <input type="number" name="quantidade" value="1" min="1" max="{{ produto.estoque }}" class="form-control form-control-sm" style="width: 70px;">
-                                <button type="submit" class="btn btn-danger btn-sm" {% if produto.estoque == 0 %}disabled{% endif %}>
-                                    <i class="bi bi-cart-plus"></i> Adicionar
-                                </button>
-                            </form>
+    <div class="card mb-4">
+        <div class="card-body">
+            <h4 class="text-center mb-3">
+                <i class="bi bi-tag text-danger"></i> {{ grupo.categoria.nome }}
+            </h4>
+            <div class="row">
+                {% for produto in grupo.produtos %}
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="card-title mb-1">{{ produto.nome }}</h5>
+                                    <p class="card-text text-muted small mb-2">{{ produto.descricao or 'Sem descrição' }}</p>
+                                    <p class="small mb-0">Estoque: {{ produto.estoque }}</p>
+                                </div>
+                                <div class="text-end">
+                                    <p class="fw-bold text-danger mb-2">R$ {{ "%.2f"|format(produto.preco) }}</p>
+                                    <form action="{{ url_for('rotas.adicionar_ao_carrinho', produto_id=produto.id) }}" method="post" class="d-flex gap-2 justify-content-end">
+                                        <input type="number" name="quantidade" value="1" min="1" max="{{ produto.estoque }}" class="form-control form-control-sm" style="width: 70px;">
+                                        <button type="submit" class="btn btn-danger btn-sm" {% if produto.estoque == 0 %}disabled{% endif %}>
+                                            <i class="bi bi-cart-plus"></i> Adicionar
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
+                {% endfor %}
             </div>
         </div>
-        {% endfor %}
     </div>
     {% endfor %}
 {% else %}

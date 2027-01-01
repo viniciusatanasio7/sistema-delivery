@@ -43,7 +43,6 @@ b {
 
 .navbar-nav .nav-item {
     margin-right: 0;
-    border-right: 1px solid rgba(255, 255, 255, 0.35);
     padding: 0 8px;
 }
 
@@ -116,6 +115,34 @@ b {
     background-color: #dc3545;
     border-color: #dc3545;
     color: #ffffff;
+}
+
+.btn-success {
+    background-color: #000000 !important;
+    border-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:active {
+    background-color: #222222 !important;
+    border-color: #222222 !important;
+    color: #ffffff !important;
+}
+
+.btn-secondary {
+    background-color: #495057 !important;
+    border-color: #495057 !important;
+    color: #ffffff !important;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus,
+.btn-secondary:active {
+    background-color: #343a40 !important;
+    border-color: #343a40 !important;
+    color: #ffffff !important;
 }
 
 .card {
