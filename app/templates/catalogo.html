@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% block titulo %}Catálogo - Delivery{% endblock %}
 {% block conteudo %}
-<h2 class="text-center mb-3">
+<h2 class="text-center mb-1">
     <i class="bi bi-shop text-danger"></i> Catálogo
 </h2>
+<p class="text-center text-muted mb-3">Escolha os produtos e adicione ao carrinho.</p>
 
 <form method="get" class="row g-2 mb-4 align-items-center">
     <div class="col">
@@ -26,7 +27,9 @@
 
 {% if grupos %}
     {% for grupo in grupos %}
-    <h4 class="text-center mt-4 mb-3">{{ grupo.categoria.nome }}</h4>
+    <h4 class="text-center mt-4 mb-3">
+        <i class="bi bi-tag text-danger"></i> {{ grupo.categoria.nome }}
+    </h4>
     <div class="row">
         {% for produto in grupo.produtos %}
         <div class="col-md-6 mb-3">

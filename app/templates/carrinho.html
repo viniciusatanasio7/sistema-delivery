@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% block titulo %}Carrinho - Delivery{% endblock %}
 {% block conteudo %}
-<h2 class="text-center mb-3">
+<h2 class="text-center mb-1">
     <i class="bi bi-cart3 text-danger"></i> Carrinho
 </h2>
+<p class="text-center text-muted mb-3">Revise os itens antes de finalizar o pedido.</p>
 
 {% if itens %}
 <table class="table table-bordered">
