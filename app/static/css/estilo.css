@@ -229,16 +229,19 @@ b {
 }
 
 .banner-topo {
-    width: 100%;
-    max-height: 400px;
-    overflow: hidden;
+    width: 100vw;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
     line-height: 0;
+    background-color: #000000;
 }
 
 .banner-topo img {
     width: 100%;
     height: auto;
-    max-height: 400px;
-    object-fit: cover;
+    min-height: 120px;
     display: block;
+    object-fit: cover;
+    object-position: center;
 }
